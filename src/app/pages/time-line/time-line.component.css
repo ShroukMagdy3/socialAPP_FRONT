@@ -1,0 +1,16 @@
+
+/* Optional CSS for smooth modal display */
+#authentication-modal2 {
+
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+#authentication-modal2:not(.hidden) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width:600px ;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}

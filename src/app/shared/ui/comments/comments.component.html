@@ -1,0 +1,36 @@
+
+<div class="comment bg-white border space-y-4 border-gray-200 rounded-xl p-4 shadow-sm max-w-xl mx-auto mb-4">
+  @for (com of commentList(); track com._id) {
+    <div class="flex items-start gap-3">
+      <!-- Avatar -->
+      <div class="w-10 h-10 bg-gray-500 text-white rounded-full flex items-center justify-center font-semibold text-sm">
+        {{com.commentCreator.name.charAt(0).toUpperCase()}}
+      </div>
+
+      <div class="flex-1">
+        <!-- Username and Date -->
+        <div class="flex justify-between items-center">
+          <span class="font-semibold text-sm text-gray-800">{{com.commentCreator.name}}</span>
+          <span class="text-xs text-gray-500">{{com.createdAt | date }}</span>
+        </div>
+
+        <!-- Comment Text -->
+        <p class="mt-1 text-sm text-gray-700">
+          {{com.content}}</p>
+      </div>
+    </div>
+  }
+</div>
+<form [formGroup]="commentGroup" (ngSubmit)="sendComment()">
+  <div class="w-full mb-4 border border-gray-200 rounded-lg bg-gray-50 mt-4 ">
+      <div class="px-4 py-2 bg-white rounded-t-lg ">
+          <label for="comment" class="sr-only">Your comment</label>
+          <textarea formControlName="content"  id="comment" rows="2" class="w-full px-0 text-sm text-gray-900 focus:outline-none bg-white border-0  focus:ring-0 " placeholder="Write a comment..." required ></textarea>
+      </div>
+      <div class="flex items-center justify-between px-3 py-2 border-t  border-gray-200">
+          <button type="submit" class="inline-flex items-center py-2.5 px-4 text-xs font-medium text-center text-white bg-blue-700 rounded-lg focus:ring-4 focus:ring-blue-200 -900 hover:bg-blue-800">
+              Post comment
+          </button>
+      </div>
+  </div>
+</form>

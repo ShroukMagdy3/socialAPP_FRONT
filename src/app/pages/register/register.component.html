@@ -1,0 +1,296 @@
+<section class="flex justify-center items-center min-h-screen bg-gray-50">
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-lg">
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+      Create Your Account
+    </h2>
+    <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+      <!-- Full Name -->
+      @let nameControl =registerForm.get('name');
+      <div class="mb-4">
+        <label for="name" class="block text-sm font-medium text-gray-600"
+          >Full Name</label
+        >
+        <input
+          formControlName="name"
+          type="text"
+          id="name"
+          name="name"
+          class="w-full p-4 mt-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+          placeholder="Enter your full name"
+          required
+        />
+      </div>
+      <!-- alert -->
+      @if (nameControl?.touched && nameControl?.errors) {
+      <div
+        class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
+        role="alert"
+      >
+        <svg
+          class="shrink-0 inline w-4 h-4 me-3"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+          />
+        </svg>
+        <div>
+          @if( nameControl?.hasError('required')){
+          <span class="font-medium">Name is required</span>
+          }@else if(nameControl?.hasError('minlength') ||
+          nameControl?.hasError('maxlength')) {
+          <span class="font-medium">
+            MinLength (2): "Name must be at least 2 characters long." MaxLength
+            (20): "Name must not exceed 20 characters."
+          </span>
+          }
+        </div>
+      </div>
+      }
+
+      <!-- Email -->
+      @let emailControl =registerForm.get('email') ;
+      <div class="mb-4">
+        <label for="email" class="block text-sm font-medium text-gray-600"
+          >Email</label
+        >
+        <input
+          formControlName="email"
+          type="email"
+          id="email"
+          name="email"
+          class="w-full p-4 mt-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+      <!-- alert -->
+      @if (emailControl?.touched && emailControl?.errors) {
+      <div
+        class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
+        role="alert"
+      >
+        <svg
+          class="shrink-0 inline w-4 h-4 me-3"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+          />
+        </svg>
+        <div>
+          @if( emailControl?.hasError('required')){
+          <span class="font-medium">Email is required</span>
+          }@else if(emailControl?.hasError('pattern')) {
+          <span class="font-medium"> Please enter a valid email address. </span>
+          }
+        </div>
+      </div>
+      } @let pass =registerForm.get('password') ;
+      <!-- Password -->
+      <div class="mb-4">
+        <label for="password" class="block text-sm font-medium text-gray-600"
+          >Password</label
+        >
+        <input
+          type="password"
+          formControlName="password"
+          id="password"
+          name="password"
+          class="w-full p-4 mt-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+      @if(pass?.errors && pass?.touched){
+      <div
+        class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
+        role="alert"
+      >
+        <svg
+          class="shrink-0 inline w-4 h-4 me-3"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+          />
+        </svg>
+        <div>
+          @if( pass?.hasError('required')){
+          <span class="font-medium">Password is required</span>
+          }@else if(pass?.hasError('pattern')) {
+          <span class="font-medium">
+            Password must start with a capital letter and be at least 8 characters
+          </span>
+          }
+        </div>
+      </div>
+      }
+
+
+ @let rePass = registerForm.get('rePassword');
+      <!-- Confirm Password -->
+      <div class="mb-4">
+        <label for="rePassword" class="block text-sm font-medium text-gray-600"
+          >Confirm Password</label
+        >
+        <input
+          type="password"
+          formControlName="rePassword"
+          id="rePassword"
+          name="rePassword"
+          class="w-full p-4 mt-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+          placeholder="Confirm your password"
+          required
+        />
+      </div>
+       @if(rePass?.errors && rePass?.touched){
+      <div
+        class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
+        role="alert"
+      >
+        <svg
+          class="shrink-0 inline w-4 h-4 me-3"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+        >
+          <path
+            d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+          />
+        </svg>
+        <div>
+          @if( rePass?.hasError('required')){
+          <span class="font-medium">RePassword is required</span>
+          }@else if(rePass?.hasError('mismatch')) {
+          <span class="font-medium">
+            Password must be Matched
+          </span>
+          }
+        </div>
+      </div>
+      }
+
+
+
+
+
+
+
+
+      @let date = registerForm.get('dateOfBirth');
+      <!-- Date of Birth -->
+      <div class="mb-4">
+        <label for="dateOfBirth" class="block text-sm font-medium text-gray-600"
+          >Date of Birth</label
+        >
+        <input
+          type="date"
+          formControlName="dateOfBirth"
+          id="dateOfBirth"
+          name="dateOfBirth"
+          class="w-full p-4 mt-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+          required
+        />
+      </div>
+      @if(date?.errors && date?.touched){
+        <div
+          class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
+          role="alert"
+        >
+          <svg
+            class="shrink-0 inline w-4 h-4 me-3"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+            />
+          </svg>
+          <div>
+            @if( date?.hasError('required')){
+            <span class="font-medium">Date is required</span>
+            }
+          </div>
+        </div>
+        }
+
+
+
+
+
+
+
+@let gender = registerForm.get('gender');
+      <!-- Gender -->
+      <div class="mb-4">
+        <label for="gender" class="block text-sm font-medium text-gray-600"
+          >Gender</label
+        >
+        <select
+          formControlName="gender"
+          id="gender"
+          name="gender"
+          class="w-full p-4 mt-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+          required
+        >
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      @if(gender?.errors && gender?.touched){
+        <div
+          class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
+          role="alert"
+        >
+          <svg
+            class="shrink-0 inline w-4 h-4 me-3"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+            />
+          </svg>
+          <div>
+            @if( gender?.hasError('required')){
+            <span class="font-medium">Gender is required</span>
+            }
+          </div>
+        </div>
+        }
+
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        [disabled]="registerForm.invalid"
+        class="w-full py-3 bg-indigo-600 text-white disabled:bg-gray-700 rounded-md hover:bg-indigo-700 transition duration-300"
+      >
+        Sign Up
+      </button>
+    </form>
+
+    <!-- Link to Login -->
+    <p class="text-center mt-4 text-sm text-gray-600">
+      Already have an account?
+      <a routerLink="/login" class="text-indigo-600 hover:text-indigo-800"
+        >Login</a
+      >
+    </p>
+  </div>
+</section>

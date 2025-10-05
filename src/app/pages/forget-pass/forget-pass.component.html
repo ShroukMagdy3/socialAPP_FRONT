@@ -1,0 +1,96 @@
+<section class="flex justify-center items-center min-h-screen bg-gray-50">
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-lg">
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+      Change Password
+      </h2>
+      <form (submit)="submitForm()" [formGroup]="resetPass"  >
+        @let pass =resetPass.get('password') ;
+        <!-- Password -->
+        <div class="mb-4">
+          <label for="password" class="block text-sm font-medium text-gray-600"
+            >Password</label
+          >
+          <input
+            type="password"
+            formControlName="password"
+            name="password"
+            class="w-full p-4 mt-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        @if(pass?.errors && pass?.touched){
+        <div
+          class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
+          role="alert"
+        >
+          <svg
+            class="shrink-0 inline w-4 h-4 me-3"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+            />
+          </svg>
+          <div>
+            @if( pass?.hasError('required')){
+            <span class="font-medium">Password is required</span>
+            }
+          </div>
+        </div>
+        }
+        @let newPass = resetPass.get('newPassword') ;
+        <!-- Password -->
+        <div class="mb-4">
+          <label for="password" class="block text-sm font-medium text-gray-600"
+            >new Password</label
+          >
+          <input
+            type="password"
+            formControlName="newPassword"
+            name="newPassword"
+            class="w-full p-4 mt-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        @if(newPass?.errors && newPass?.touched){
+        <div
+          class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400"
+          role="alert"
+        >
+          <svg
+            class="shrink-0 inline w-4 h-4 me-3"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+            />
+          </svg>
+          <div>
+            @if( newPass?.hasError('required')){
+            <span class="font-medium">new Password is required</span>
+            }@else if(newPass?.hasError('pattern')) {
+            <span class="font-medium">
+              Password must start with a capital letter and be at least 8 characters
+            </span>
+            }
+          </div>
+        </div>
+        }
+        <button
+        type="submit"
+        [disabled]="resetPass.invalid"
+        class="w-full py-3 bg-indigo-600 text-white disabled:bg-gray-700 rounded-md hover:bg-indigo-700 transition duration-300"
+      >
+        Change Password
+      </button>
+      </form>
+  </div>
+</section>

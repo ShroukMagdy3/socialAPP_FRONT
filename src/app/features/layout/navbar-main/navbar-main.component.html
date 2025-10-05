@@ -1,0 +1,43 @@
+
+
+
+<nav class="bg-white border-gray-200 sticky z-50 top-0 "  [ngClass]="{ scrolled: !scroll }">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto ">
+    <a href="" class="flex items-center space-x-3 rtl:space-x-reverse">
+      <img
+        src="assets/images/social-media-icon-for-your-website-design-logo-app-ui-free-vector.jpg"
+        class="h-[100px] w-full"
+        alt=" Logo"
+      />
+    </a>
+  <div class="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+      <button type="button" class="flex text-sm  rounded-full md:me-0 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown" data-dropdown-placement="bottom">
+        <span class="sr-only">Open user menu</span>
+        <img class="w-8 h-8 rounded-full" [src]="userData.photo" alt="user photo">
+      </button>
+      <!-- Dropdown menu -->
+      <div class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-sm " id="user-dropdown">
+        <div class="px-4 py-3">
+          <span class="block text-sm text-gray-900 dark:text-white">{{userData.name}}</span>
+          <span class="block text-sm  text-gray-500 truncate dark:text-gray-400">{{userData.email}}</span>
+          <span class="block text-sm  text-gray-500 truncate dark:text-gray-400">{{userData.dateOfBirth |date}}</span>
+        </div>
+        <ul class="py-2" aria-labelledby="user-menu-button">
+          <li>
+            <a routerLink="MyPosts" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 ">My Posts</a>
+          </li>
+          <li>
+            <a routerLink="timeLine" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 ">Time line</a>
+          </li>
+
+          <li>
+            <a (click)="logOut()" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 ">Sign out</a>
+          </li>
+
+        </ul>
+      </div>
+
+  </div>
+
+  </div>
+</nav>
